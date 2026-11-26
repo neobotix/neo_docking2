@@ -1,0 +1,21 @@
+contour_matching_example:
+  ros__parameters:
+    scan_topic: /scan
+    # Example calibration for the embedded contour; adjust for your setup.
+    offset_x: 0.58
+    offset_y: -0.29
+    offset_yaw: -0.56
+
+    # Parent frame for the accepted contour TF. Despite its name,
+    # send_map_transforms uses frame_id, which can also be odom.
+    send_map_transforms: true
+    frame_id: odom
+    # Express the detected contour in this frame when looking up its TF.
+    lookup_frame: base_link
+
+    # Additional initial correction in base_link; yaw is in radians.
+    initial_guess_x: 0.0
+    initial_guess_y: 0.0
+    initial_guess_yaw: 0.0
+    continuous_mode: true
+    geometric_validation_enabled: true
