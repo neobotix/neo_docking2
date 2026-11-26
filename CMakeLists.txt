@@ -12,17 +12,19 @@ find_package(rclcpp_action REQUIRED)
 find_package(rclcpp_lifecycle REQUIRED)
 find_package(geometry_msgs REQUIRED)
 find_package(sensor_msgs REQUIRED)
+find_package(std_msgs REQUIRED)
+find_package(tf2 REQUIRED)
 find_package(tf2_ros REQUIRED)
 find_package(nav2_msgs REQUIRED)
 find_package(std_srvs REQUIRED)
-find_package(neo_perception2 REQUIRED)
 find_package(pcl_ros REQUIRED)
+find_package(pcl_conversions REQUIRED)
 find_package(tf2_geometry_msgs REQUIRED)
-find_package(tf2_eigen REQUIRED)
 find_package(tf2_eigen REQUIRED)
 find_package(laser_geometry REQUIRED)
 find_package(neo_msgs2 REQUIRED)
 find_package(neo_srvs2 REQUIRED)
+find_package(neo_perception2 REQUIRED)
 
 # uncomment the following section in order to fill in
 # further dependencies manually.
@@ -30,6 +32,16 @@ find_package(neo_srvs2 REQUIRED)
 
 add_executable(neo_docking2 src/neo_docking.cpp)
 add_executable(safety_mode_test_server src/safety_mode_test_server.cpp)
+add_executable(contour_matching_example examples/contour_matching_example.cpp)
+
+target_compile_features(contour_matching_example PRIVATE cxx_std_17)
+target_link_libraries(contour_matching_example PRIVATE
+  rclcpp::rclcpp
+  geometry_msgs::geometry_msgs__rosidl_typesupport_cpp
+  tf2::tf2
+  tf2_ros::tf2_ros
+  neo_perception2::neo_perception2
+)
 
 ament_target_dependencies(neo_docking2
   rclcpp
@@ -62,6 +74,7 @@ target_compile_features(safety_mode_test_server PUBLIC cxx_std_17)
 install(TARGETS
   neo_docking2
   safety_mode_test_server
+  contour_matching_example
   DESTINATION lib/${PROJECT_NAME})
 
 install(DIRECTORY launch
