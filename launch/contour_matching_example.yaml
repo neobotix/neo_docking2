@@ -1,6 +1,6 @@
 contour_matching_example:
   ros__parameters:
-    scan_topic: /scan
+    scan_topic: /lidar_1/scan_filtered
     # Example calibration for the embedded contour; adjust for your setup.
     offset_x: 0.58
     offset_y: -0.29
